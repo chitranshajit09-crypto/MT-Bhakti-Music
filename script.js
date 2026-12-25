@@ -68,8 +68,24 @@ const translations = {
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-document.getElementById("menuToggle").addEventListener("click", () => {
-  document.getElementById("nav").classList.toggle("open");
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.setAttribute("aria-expanded", "false");
+menuToggle.setAttribute("aria-controls", "nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
 });
 
 document.getElementById("language").addEventListener("change", event => {
