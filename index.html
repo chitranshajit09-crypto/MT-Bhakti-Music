@@ -3,94 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MT Bhakti Music — मंत्र, स्तोत्र, भजन और शांतिमय भक्ति संगीत।">
+  <meta name="description" content="MT Bhakti Music — मंत्र, स्तोत्र, आरती, भजन और संस्कृत भक्ति संगीत की डिजिटल लाइब्रेरी।">
   <meta name="theme-color" content="#101522">
   <title>MT Bhakti Music | मंत्र • स्तोत्र • भजन</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="MT Bhakti Music home">
-    <span class="brand-mark">ॐ</span><span><strong>MT Bhakti Music</strong><small>भक्ति का स्वर • मंत्रों का संगम</small></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-  <nav id="nav">
-    <a href="#home" data-i18n="home">होम</a><a href="#videos" data-i18n="videos">वीडियो</a><a href="#playlist">Playlist</a>
-    <a href="#stotras" data-i18n="stotras">स्तोत्र एवं मंत्र</a><a href="#about" data-i18n="about">हमारे बारे में</a>
+  <a class="brand" href="#home" aria-label="MT Bhakti Music home"><span class="brand-mark">ॐ</span><span><strong>MT Bhakti Music</strong><small data-i18n="tagline">भक्ति का स्वर • मंत्रों का संगम</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#home" data-i18n="home">होम</a><a href="#videos" data-i18n="videos">वीडियो</a><a href="#deities" data-i18n="deitiesNav">आराध्य</a><a href="#library" data-i18n="libraryNav">स्तोत्र लाइब्रेरी</a><a href="#playlist" data-i18n="playlistNav">Playlist</a><a href="#about" data-i18n="about">परिचय</a>
   </nav>
-  <select id="language" aria-label="Choose language"><option value="hi">हिन्दी</option><option value="en">English</option><option value="sa">संस्कृत</option></select>
+  <label class="language-label"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="hi">हिन्दी</option><option value="en">English</option><option value="sa">संस्कृत</option></select></label>
 </header>
-
-<main>
-<section class="hero" id="home">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <span class="eyebrow" data-i18n="eyebrow">शान्ति • श्रद्धा • साधना</span>
-    <h1 data-i18n="heroTitle">मंत्रों में शांति,<br>भक्ति में शक्ति।</h1>
-    <p data-i18n="heroText">प्राचीन मंत्रों, दिव्य स्तोत्रों और भक्तिमय संगीत के साथ अपनी साधना को बनाइए और भी मधुर।</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#videos" data-i18n="explore">भक्ति संगीत सुनें</a>
-      <a class="btn ghost" href="https://www.youtube.com/@mtbhaktimusic" target="_blank" rel="noopener" data-i18n="subscribe">YouTube पर जुड़ें ↗</a>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="hero-pattern" aria-hidden="true">ॐ</div><div class="hero-content">
+      <span class="eyebrow" data-i18n="heroEyebrow">शान्ति • श्रद्धा • साधना</span>
+      <h1 data-i18n="heroTitle">मंत्रों में शांति,<br>भक्ति में शक्ति।</h1>
+      <p data-i18n="heroText">पवित्र मंत्रों, दिव्य स्तोत्रों और भक्तिमय संगीत के साथ अपनी साधना को बनाइए और भी मधुर।</p>
+      <div class="hero-actions"><a class="btn primary" href="#videos" data-i18n="listenNow">भक्ति संगीत सुनें</a><a class="btn secondary" href="https://www.youtube.com/@mtbhaktimusic" target="_blank" rel="noopener" data-i18n="subscribe">YouTube चैनल देखें ↗</a></div>
+      <div class="hero-note"><span>✦</span> <span data-i18n="heroNote">मंत्र • स्तोत्र • आरती • भजन</span></div>
     </div>
-  </div>
-  <div class="hero-om">ॐ</div>
-</section>
+    <div class="hero-symbol" aria-hidden="true"><span>ॐ</span><small>सर्वे भवन्तु सुखिनः</small></div>
+  </section>
 
-<section class="section intro">
-  <div><span class="eyebrow">WELCOME / स्वागत</span><h2 data-i18n="introTitle">आपका अपना भक्ति-संग्रह</h2></div>
-  <p data-i18n="introText">यहाँ सुनें मंत्र, पढ़ें संस्कृत स्तोत्र और खोजें अपने आराध्य से जुड़ा भक्तिमय संगीत।</p>
-</section>
+  <section class="welcome-strip section">
+    <div><span class="eyebrow" data-i18n="welcomeEyebrow">WELCOME TO MT BHAKTI MUSIC</span><h2 data-i18n="welcomeTitle">आपका अपना डिजिटल भक्ति-संग्रह</h2></div>
+    <p data-i18n="welcomeText">यहाँ सुनें भक्ति संगीत, खोजें अपने आराध्य के स्तोत्र और पढ़ें पवित्र संस्कृत मंत्र।</p>
+  </section>
 
-<section class="section" id="videos">
-  <div class="section-heading"><div><span class="eyebrow" data-i18n="listen">LISTEN & FEEL</span><h2 data-i18n="latest">नवीनतम भक्ति संगीत</h2><p class="video-note">चैनल पर अपलोड होते ही नए वीडियो यहाँ अपने-आप दिखाई देंगे।</p></div><a class="text-link" href="https://www.youtube.com/@mtbhaktimusic/videos" target="_blank" rel="noopener" data-i18n="allVideos">सभी वीडियो ↗</a></div>
-  <p id="videoStatus" class="video-status" aria-live="polite">वीडियो लोड हो रहे हैं…</p>
-  <div class="video-grid" id="channelVideos"></div>
-</section>
+  <section class="section" id="videos">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="latestEyebrow">LISTEN & FEEL</span><h2 data-i18n="latestTitle">नवीनतम भक्ति संगीत</h2><p class="section-intro" data-i18n="latestText">MT Bhakti Music YouTube चैनल के हाल के सार्वजनिक वीडियो।</p></div><a class="arrow-link" href="https://www.youtube.com/@mtbhaktimusic/videos" target="_blank" rel="noopener" data-i18n="allVideos">सभी वीडियो देखें ↗</a></div>
+    <p id="videoStatus" class="status" aria-live="polite" data-i18n="loadingVideos">वीडियो लोड हो रहे हैं…</p>
+    <div class="video-grid" id="channelVideos"></div>
+    <div class="fallback-playlist" id="videoFallback" hidden><p data-i18n="fallbackText">वीडियो सूची लोड नहीं हुई? चैनल की वीडियो प्लेलिस्ट यहाँ देखें।</p><div class="youtube-frame"><iframe title="MT Bhakti Music uploads playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUiHtqZ8Dr77eaxzMNydguZw" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+  </section>
 
+  <section class="section deity-section" id="deities">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="deityEyebrow">EXPLORE BY DEITY</span><h2 data-i18n="deityTitle">अपने आराध्य के अनुसार खोजें</h2><p class="section-intro" data-i18n="deityText">किसी देवता को चुनें और उनसे जुड़े स्तोत्र व मंत्र देखें।</p></div></div>
+    <div class="deity-grid">
+      <button class="deity" type="button" data-deity="शिव"><span>🔱</span><strong>शिव</strong><small>Shiva</small></button>
+      <button class="deity" type="button" data-deity="विष्णु"><span>🐚</span><strong>विष्णु</strong><small>Vishnu</small></button>
+      <button class="deity" type="button" data-deity="हनुमान"><span>🚩</span><strong>हनुमान</strong><small>Hanuman</small></button>
+      <button class="deity" type="button" data-deity="देवी"><span>🌺</span><strong>देवी</strong><small>Devi</small></button>
+      <button class="deity" type="button" data-deity="गणेश"><span>🐘</span><strong>गणेश</strong><small>Ganesha</small></button>
+      <button class="deity" type="button" data-deity="कृष्ण"><span>🦚</span><strong>कृष्ण</strong><small>Krishna</small></button>
+      <button class="deity" type="button" data-deity="मंत्र"><span>🕉️</span><strong>मंत्र</strong><small>Mantras</small></button>
+      <button class="deity" type="button" data-deity="सभी"><span>📿</span><strong>सभी</strong><small>All chants</small></button>
+    </div>
+  </section>
 
-<section class="section" id="playlist">
-  <div class="section-heading">
-    <div><span class="eyebrow">CURATED PLAYLIST</span><h2>भक्ति संगीत की विशेष Playlist</h2><p class="video-note">MT Bhakti Music की चुनी हुई भक्ति रचनाएँ एक साथ सुनें।</p></div>
-    <a class="text-link" href="https://www.youtube.com/playlist?list=PLCrNltDqbPQI" target="_blank" rel="noopener">YouTube पर पूरी Playlist देखें ↗</a>
-  </div>
-  <div class="youtube-playlist">
-    <iframe src="https://www.youtube.com/embed/videoseries?list=PLCrNltDqbPQI" title="MT Bhakti Music — विशेष Playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  </div>
-</section>
+  <section class="section" id="library">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="libraryEyebrow">READ • CHANT • CONNECT</span><h2 data-i18n="libraryTitle">मंत्र एवं स्तोत्र लाइब्रेरी</h2><p class="section-intro" data-i18n="libraryText">नाम या श्रेणी से खोजें। हर कार्ड का लिंक YouTube पर संबंधित खोज खोलेगा।</p></div></div>
+    <div class="library-tools"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="स्तोत्र या मंत्र खोजें…" data-i18n-placeholder="searchPlaceholder" autocomplete="off"></label><select id="category" aria-label="Filter by category"><option value="all" data-i18n="allCategories">सभी श्रेणियाँ</option><option value="शिव">शिव</option><option value="विष्णु">विष्णु</option><option value="हनुमान">हनुमान</option><option value="देवी">देवी</option><option value="गणेश">गणेश</option><option value="कृष्ण">कृष्ण</option><option value="मंत्र">मंत्र</option></select></div>
+    <div class="stotra-grid" id="stotraGrid"></div><p id="noResults" class="empty-state" hidden data-i18n="noResults">कोई परिणाम नहीं मिला। दूसरा नाम खोजें।</p>
+  </section>
 
-<section class="section deity-section">
-  <div class="section-heading"><div><span class="eyebrow" data-i18n="discover">DISCOVER</span><h2 data-i18n="deities">आराध्य के अनुसार खोजें</h2></div></div>
-  <div class="deity-grid">
-    <a href="#stotras" class="deity"><span>🔱</span><strong>शिव</strong><small>Shiva</small></a>
-    <a href="#stotras" class="deity"><span>🐚</span><strong>विष्णु</strong><small>Vishnu</small></a>
-    <a href="#stotras" class="deity"><span>🚩</span><strong>हनुमान</strong><small>Hanuman</small></a>
-    <a href="#stotras" class="deity"><span>🌺</span><strong>दुर्गा</strong><small>Durga</small></a>
-    <a href="#stotras" class="deity"><span>🐘</span><strong>गणेश</strong><small>Ganesha</small></a>
-    <a href="#stotras" class="deity"><span>🦚</span><strong>कृष्ण</strong><small>Krishna</small></a>
-  </div>
-</section>
+  <section class="section playlist-section" id="playlist">
+    <div class="section-heading"><div><span class="eyebrow">CURATED FOR DEVOTION</span><h2 data-i18n="playlistTitle">विशेष भक्ति Playlist</h2><p class="section-intro" data-i18n="playlistText">MT Bhakti Music की चुनी हुई भक्ति रचनाएँ एक साथ सुनें।</p></div><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLCrNltDqbPQI" target="_blank" rel="noopener" data-i18n="openPlaylist">YouTube पर पूरी Playlist ↗</a></div>
+    <div class="youtube-frame"><iframe title="MT Bhakti Music curated playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCrNltDqbPQI" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </section>
 
-<section class="section" id="stotras">
-  <div class="section-heading"><div><span class="eyebrow">READ • CHANT • CONNECT</span><h2 data-i18n="library">मंत्र एवं स्तोत्र लाइब्रेरी</h2></div></div>
-  <div class="library-tools"><input id="search" type="search" placeholder="स्तोत्र या मंत्र खोजें… / Search chants"><select id="category"><option value="all">सभी श्रेणियाँ</option><option value="शिव">शिव</option><option value="विष्णु">विष्णु</option><option value="देवी">देवी</option><option value="मंत्र">मंत्र</option></select></div>
-  <div class="stotra-grid" id="stotraGrid">
-    <article class="stotra-card" data-category="शिव" data-search="शिव ताण्डव स्तोत्र shiva tandava stotram"><span class="tag">शिव</span><h3>शिव ताण्डव स्तोत्रम्</h3><p>Shiva Tandava Stotram</p><a href="https://www.youtube.com/results?search_query=Shiva%20Tandava%20Stotram%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-    <article class="stotra-card" data-category="शिव" data-search="दारिद्र्य दहन शिव स्तोत्र daaridrya dahana"><span class="tag">शिव</span><h3>दारिद्र्य दहन शिव स्तोत्रम्</h3><p>Daaridrya Dahana Shiva Stotram</p><a href="https://www.youtube.com/results?search_query=Daaridrya%20Dahana%20Shiva%20Stotram%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-    <article class="stotra-card" data-category="देवी" data-search="बगलाष्टोत्तरशतनामस्तोत्रम् bagalamukhi"><span class="tag">देवी</span><h3>बगलाष्टोत्तरशतनामस्तोत्रम्</h3><p>Bagala Ashtottara Shatanama Stotram</p><a href="https://www.youtube.com/results?search_query=Bagalamukhi%20Ashtottara%20Shatanama%20Stotram%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-    <article class="stotra-card" data-category="मंत्र" data-search="महामृत्युंजय मंत्र mahamrityunjaya mantra"><span class="tag">मंत्र</span><h3>महामृत्युञ्जय मंत्र</h3><p>Mahamrityunjaya Mantra</p><a href="https://www.youtube.com/results?search_query=Mahamrityunjaya%20Mantra%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-    <article class="stotra-card" data-category="विष्णु" data-search="विष्णु सहस्रनाम vishnu sahasranama"><span class="tag">विष्णु</span><h3>श्री विष्णु सहस्रनाम</h3><p>Shri Vishnu Sahasranama</p><a href="https://www.youtube.com/results?search_query=Shri%20Vishnu%20Sahasranama%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-    <article class="stotra-card" data-category="शिव" data-search="अर्धनारीश्वर स्तोत्र ardhanarishwara"><span class="tag">शिव</span><h3>अर्धनारीश्वर स्तोत्रम्</h3><p>Ardhanarishwara Stotram</p><a href="https://www.youtube.com/results?search_query=Ardhanarishwara%20Stotram%20MT%20Bhakti%20Music" target="_blank" rel="noopener" class="text-link">YouTube पर वीडियो देखें ↗</a></article>
-  </div>
-  <p id="noResults" class="note" hidden>कोई परिणाम नहीं मिला।</p>
-</section>
+  <section class="shorts-band"><div><span class="eyebrow" data-i18n="shortsEyebrow">QUICK DEVOTIONAL MOMENTS</span><h2 data-i18n="shortsTitle">भक्ति Shorts भी देखें</h2><p data-i18n="shortsText">छोटे भक्ति वीडियो और नए devotional moments के लिए हमारे Shorts देखें।</p></div><a class="btn primary" href="https://www.youtube.com/@mtbhaktimusic/shorts" target="_blank" rel="noopener" data-i18n="watchShorts">Shorts देखें ↗</a></section>
 
-<section class="quote-band"><span>ॐ नमः शिवाय</span><p>श्रवणं, मननं, कीर्तनम्</p><small>Listen • Reflect • Devote</small></section>
-
-<section class="section about" id="about">
-  <div><span class="eyebrow">OUR PURPOSE</span><h2 data-i18n="aboutTitle">भक्ति को हर हृदय तक पहुँचाना</h2></div>
-  <p data-i18n="aboutText">MT Bhakti Music का उद्देश्य मंत्रों, स्तोत्रों और भक्तिमय संगीत के माध्यम से भारतीय आध्यात्मिक परंपरा को सरल और सुंदर रूप में प्रस्तुत करना है।</p>
-</section>
+  <section class="section about-section" id="about"><div><span class="eyebrow" data-i18n="aboutEyebrow">OUR PURPOSE</span><h2 data-i18n="aboutTitle">भक्ति को हर हृदय तक पहुँचाना</h2></div><p data-i18n="aboutText">MT Bhakti Music का उद्देश्य मंत्रों, स्तोत्रों और भक्तिमय संगीत के माध्यम से भारतीय आध्यात्मिक परंपरा को सरल और सुंदर रूप में प्रस्तुत करना है। इस डिजिटल संग्रह में आपका स्वागत है।</p></section>
+  <section class="quote-band"><span>ॐ नमः शिवाय</span><p data-i18n="quoteText">श्रवणं • मननं • कीर्तनम्</p><small>Listen • Reflect • Devote</small></section>
 </main>
-<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">ॐ</span><span><strong>MT Bhakti Music</strong><small>भक्ति का स्वर • मंत्रों का संगम</small></span></a><p>© <span id="year"></span> MT Bhakti Music. All rights reserved.</p><a href="https://www.youtube.com/@mtbhaktimusic" target="_blank" rel="noopener">YouTube Channel ↗</a></footer>
+<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">ॐ</span><span><strong>MT Bhakti Music</strong><small data-i18n="tagline">भक्ति का स्वर • मंत्रों का संगम</small></span></a><p>© <span id="year"></span> MT Bhakti Music. <span data-i18n="rights">सर्वाधिकार सुरक्षित।</span></p><div class="footer-links"><a href="https://www.youtube.com/@mtbhaktimusic" target="_blank" rel="noopener">YouTube ↗</a><a href="#about" data-i18n="about">परिचय</a><a href="#home" data-i18n="backTop">ऊपर जाएँ ↑</a></div></footer>
 <script src="script.js"></script>
 </body></html>
