@@ -1,184 +1,43 @@
-
-const translations = {
-  hi: {
-    home: "होम",
-    videos: "वीडियो",
-    stotras: "स्तोत्र एवं मंत्र",
-    about: "हमारे बारे में",
-    eyebrow: "शान्ति • श्रद्धा • साधना",
-    heroTitle: "मंत्रों में शांति,<br>भक्ति में शक्ति।",
-    heroText: "प्राचीन मंत्रों, दिव्य स्तोत्रों और भक्तिमय संगीत के साथ अपनी साधना को बनाइए और भी मधुर।",
-    explore: "भक्ति संगीत सुनें",
-    subscribe: "YouTube पर जुड़ें ↗",
-    introTitle: "आपका अपना भक्ति-संग्रह",
-    introText: "यहाँ सुनें मंत्र, पढ़ें संस्कृत स्तोत्र और खोजें अपने आराध्य से जुड़ा भक्तिमय संगीत।",
-    listen: "LISTEN & FEEL",
-    latest: "नवीनतम भक्ति संगीत",
-    allVideos: "सभी वीडियो ↗",
-    discover: "DISCOVER",
-    deities: "आराध्य के अनुसार खोजें",
-    library: "मंत्र एवं स्तोत्र लाइब्रेरी",
-    aboutTitle: "भक्ति को हर हृदय तक पहुँचाना",
-    aboutText: "MT Bhakti Music का उद्देश्य मंत्रों, स्तोत्रों और भक्तिमय संगीत के माध्यम से भारतीय आध्यात्मिक परंपरा को सरल और सुंदर रूप में प्रस्तुत करना है।"
-  },
-  en: {
-    home: "Home",
-    videos: "Videos",
-    stotras: "Stotras & Mantras",
-    about: "About",
-    eyebrow: "PEACE • FAITH • DEVOTION",
-    heroTitle: "Find peace in mantras,<br>strength in devotion.",
-    heroText: "Enrich your spiritual journey with sacred mantras, divine stotras and devotional music.",
-    explore: "Explore devotional music",
-    subscribe: "Join on YouTube ↗",
-    introTitle: "Your devotional library",
-    introText: "Listen to mantras, read Sanskrit stotras and discover devotional music.",
-    listen: "LISTEN & FEEL",
-    latest: "Latest devotional music",
-    allVideos: "All videos ↗",
-    discover: "DISCOVER",
-    deities: "Explore by deity",
-    library: "Mantra & Stotra Library",
-    aboutTitle: "Bringing devotion closer to every heart",
-    aboutText: "MT Bhakti Music presents Indian spiritual traditions through devotional music."
-  },
-  sa: {
-    home: "मुखपृष्ठम्",
-    videos: "दृश्यगीतानि",
-    stotras: "स्तोत्राणि मन्त्राश्च",
-    about: "अस्मद्विषये",
-    eyebrow: "शान्तिः • श्रद्धा • साधना",
-    heroTitle: "मन्त्रेषु शान्तिः,<br>भक्तौ शक्तिः।",
-    heroText: "पवित्रमन्त्रैः दिव्यस्तोत्रैः भक्तिसङ्गीतेन च स्वसाधनां मधुरां कुरुत।",
-    explore: "भक्तिसङ्गीतं शृणुत",
-    subscribe: "YouTube मध्ये युज्यताम् ↗",
-    introTitle: "भक्तिसङ्ग्रहः",
-    introText: "अत्र मन्त्रान् शृणुत, संस्कृतस्तोत्राणि पठत।",
-    listen: "शृणुत अनुभवन्तु",
-    latest: "नूतनानि भक्तिगीतानि",
-    allVideos: "सर्वाणि गीतानि ↗",
-    discover: "अन्वेषणम्",
-    deities: "आराध्येन अन्वेषणम्",
-    library: "मन्त्रस्तोत्रसङ्ग्रहः",
-    aboutTitle: "भक्तेः प्रसारः सर्वेषु हृदयेषु",
-    aboutText: "MT Bhakti Music भारतीयाध्यात्मिकपरम्परायाः सुन्दरं प्रस्तुतिकरणं करोति।"
-  }
-};
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-
-menuToggle.setAttribute("aria-expanded", "false");
-menuToggle.setAttribute("aria-controls", "nav");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
-
-document.getElementById("language").addEventListener("change", event => {
-  const selected = translations[event.target.value];
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const value = selected[element.dataset.i18n];
-    if (value) element.innerHTML = value;
-  });
-});
-
-const search = document.getElementById("search");
-const category = document.getElementById("category");
-
-function filterCards() {
-  const query = search.value.toLowerCase().trim();
-  const selectedCategory = category.value;
-  let count = 0;
-
-  document.querySelectorAll(".stotra-card").forEach(card => {
-    const matchesCategory =
-      selectedCategory === "all" ||
-      card.dataset.category === selectedCategory;
-
-    const matchesSearch =
-      card.dataset.search.includes(query);
-
-    card.hidden = !(matchesCategory && matchesSearch);
-
-    if (!card.hidden) count++;
-  });
-
-  document.getElementById("noResults").hidden = count !== 0;
-}
-
-search.addEventListener("input", filterCards);
-category.addEventListener("change", filterCards);
-
-
-// Automatically load recent public uploads from the MT Bhakti Music channel RSS feed.
-(async function loadChannelVideos() {
-  const grid = document.getElementById("channelVideos");
-  const status = document.getElementById("videoStatus");
-  if (!grid || !status) return;
-
-  const channelId = "UCiHtqZ8Dr77eaxzMNydguZw";
-  const feedUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId;
-  const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl);
-
-  try {
-    const response = await fetch(apiUrl);
-    if (!response.ok) throw new Error("Feed request failed");
-    const data = await response.json();
-    if (data.status !== "ok" || !Array.isArray(data.items) || data.items.length === 0) {
-      throw new Error("No videos returned");
-    }
-
-    grid.replaceChildren();
-    data.items.slice(0, 24).forEach(item => {
-      const videoMatch = (item.link || "").match(/[?&]v=([A-Za-z0-9_-]{11})/) || (item.guid || "").match(/yt:video:([A-Za-z0-9_-]{11})/);
-      if (!videoMatch) return;
-
-      const card = document.createElement("a");
-      card.className = "video-card channel-video-card";
-      card.href = "https://www.youtube.com/watch?v=" + videoMatch[1];
-      card.target = "_blank";
-      card.rel = "noopener";
-      const image = document.createElement("img");
-      image.className = "channel-video-thumb";
-      image.src = "https://i.ytimg.com/vi/" + videoMatch[1] + "/hqdefault.jpg";
-      image.alt = item.title || "MT Bhakti Music video";
-      image.loading = "lazy";
-      const body = document.createElement("div");
-      body.className = "card-body";
-      const title = document.createElement("strong");
-      title.textContent = item.title || "MT Bhakti Music";
-      const hint = document.createElement("small");
-      hint.textContent = "YouTube पर वीडियो देखें ↗";
-      body.append(title, hint);
-      card.append(image, body);
-      grid.append(card);
-    });
-
-    if (!grid.children.length) throw new Error("No valid video links");
-    status.textContent = "चैनल के नवीनतम वीडियो";
-  } catch (error) {
-    status.textContent = "वीडियो सूची अभी लोड नहीं हो सकी। सभी वीडियो YouTube पर देखने के लिए यहाँ जाएँ।";
-    const link = document.createElement("a");
-    link.href = "https://www.youtube.com/@mtbhaktimusic/videos";
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.className = "text-link";
-    link.textContent = "MT Bhakti Music — सभी वीडियो ↗";
-    status.append(" ", link);
-  }
-})();
+const translations={
+hi:{tagline:"भक्ति का स्वर • मंत्रों का संगम",home:"होम",videos:"वीडियो",deitiesNav:"आराध्य",libraryNav:"स्तोत्र लाइब्रेरी",playlistNav:"Playlist",about:"परिचय",heroEyebrow:"शान्ति • श्रद्धा • साधना",heroTitle:"मंत्रों में शांति,<br>भक्ति में शक्ति।",heroText:"पवित्र मंत्रों, दिव्य स्तोत्रों और भक्तिमय संगीत के साथ अपनी साधना को बनाइए और भी मधुर।",listenNow:"भक्ति संगीत सुनें",subscribe:"YouTube चैनल देखें ↗",heroNote:"मंत्र • स्तोत्र • आरती • भजन",welcomeEyebrow:"WELCOME TO MT BHAKTI MUSIC",welcomeTitle:"आपका अपना डिजिटल भक्ति-संग्रह",welcomeText:"यहाँ सुनें भक्ति संगीत, खोजें अपने आराध्य के स्तोत्र और पढ़ें पवित्र संस्कृत मंत्र।",latestEyebrow:"LISTEN & FEEL",latestTitle:"नवीनतम भक्ति संगीत",latestText:"MT Bhakti Music YouTube चैनल के हाल के सार्वजनिक वीडियो।",allVideos:"सभी वीडियो देखें ↗",loadingVideos:"वीडियो लोड हो रहे हैं…",fallbackText:"वीडियो सूची लोड नहीं हुई? चैनल की वीडियो प्लेलिस्ट यहाँ देखें।",deityEyebrow:"EXPLORE BY DEITY",deityTitle:"अपने आराध्य के अनुसार खोजें",deityText:"किसी देवता को चुनें और उनसे जुड़े स्तोत्र व मंत्र देखें।",libraryEyebrow:"READ • CHANT • CONNECT",libraryTitle:"मंत्र एवं स्तोत्र लाइब्रेरी",libraryText:"नाम या श्रेणी से खोजें। हर कार्ड का लिंक YouTube पर संबंधित खोज खोलेगा।",searchPlaceholder:"स्तोत्र या मंत्र खोजें…",allCategories:"सभी श्रेणियाँ",noResults:"कोई परिणाम नहीं मिला। दूसरा नाम खोजें।",playlistTitle:"विशेष भक्ति Playlist",playlistText:"MT Bhakti Music की चुनी हुई भक्ति रचनाएँ एक साथ सुनें।",openPlaylist:"YouTube पर पूरी Playlist ↗",shortsEyebrow:"QUICK DEVOTIONAL MOMENTS",shortsTitle:"भक्ति Shorts भी देखें",shortsText:"छोटे भक्ति वीडियो और नए devotional moments के लिए हमारे Shorts देखें।",watchShorts:"Shorts देखें ↗",aboutEyebrow:"OUR PURPOSE",aboutTitle:"भक्ति को हर हृदय तक पहुँचाना",aboutText:"MT Bhakti Music का उद्देश्य मंत्रों, स्तोत्रों और भक्तिमय संगीत के माध्यम से भारतीय आध्यात्मिक परंपरा को सरल और सुंदर रूप में प्रस्तुत करना है। इस डिजिटल संग्रह में आपका स्वागत है।",quoteText:"श्रवणं • मननं • कीर्तनम्",rights:"सर्वाधिकार सुरक्षित।",backTop:"ऊपर जाएँ ↑",watchVideo:"YouTube पर वीडियो खोजें ↗"},
+en:{tagline:"The sound of devotion • A confluence of mantras",home:"Home",videos:"Videos",deitiesNav:"Deities",libraryNav:"Stotra Library",playlistNav:"Playlist",about:"About",heroEyebrow:"PEACE • FAITH • DEVOTION",heroTitle:"Find peace in mantras,<br>strength in devotion.",heroText:"Enrich your spiritual journey with sacred mantras, divine stotras and devotional music.",listenNow:"Listen to devotional music",subscribe:"Visit YouTube channel ↗",heroNote:"Mantras • Stotras • Aartis • Bhajans",welcomeEyebrow:"WELCOME TO MT BHAKTI MUSIC",welcomeTitle:"Your digital devotional library",welcomeText:"Listen to devotional music, explore stotras by deity and read sacred Sanskrit mantras.",latestEyebrow:"LISTEN & FEEL",latestTitle:"Latest devotional music",latestText:"Recent public videos from the MT Bhakti Music YouTube channel.",allVideos:"View all videos ↗",loadingVideos:"Loading videos…",fallbackText:"Video list not loading? Browse the channel uploads playlist here.",deityEyebrow:"EXPLORE BY DEITY",deityTitle:"Explore by your chosen deity",deityText:"Choose a deity to filter related stotras and mantras.",libraryEyebrow:"READ • CHANT • CONNECT",libraryTitle:"Mantra & Stotra Library",libraryText:"Search by name or category. Each card opens a related YouTube search.",searchPlaceholder:"Search stotras or mantras…",allCategories:"All categories",noResults:"No results found. Try another name.",playlistTitle:"Featured devotional playlist",playlistText:"Listen to selected devotional creations from MT Bhakti Music.",openPlaylist:"Open full playlist on YouTube ↗",shortsEyebrow:"QUICK DEVOTIONAL MOMENTS",shortsTitle:"Explore devotional Shorts",shortsText:"Watch short devotional videos and fresh moments of devotion.",watchShorts:"Watch Shorts ↗",aboutEyebrow:"OUR PURPOSE",aboutTitle:"Bringing devotion closer to every heart",aboutText:"MT Bhakti Music presents Indian spiritual traditions through mantras, stotras and devotional music. Welcome to our digital collection.",quoteText:"Listen • Reflect • Devote",rights:"All rights reserved.",backTop:"Back to top ↑",watchVideo:"Find on YouTube ↗"},
+sa:{tagline:"भक्तिस्वरः • मन्त्राणां सङ्गमः",home:"मुखपृष्ठम्",videos:"दृश्यानि",deitiesNav:"आराध्याः",libraryNav:"स्तोत्रसङ्ग्रहः",playlistNav:"गीतसञ्चयः",about:"परिचयः",heroEyebrow:"शान्तिः • श्रद्धा • साधना",heroTitle:"मन्त्रेषु शान्तिः,<br>भक्तौ शक्तिः।",heroText:"पवित्रमन्त्रैः दिव्यस्तोत्रैः भक्तिसङ्गीतेन च स्वसाधनां मधुरां कुरुत।",listenNow:"भक्तिसङ्गीतं शृणुत",subscribe:"YouTube वाहिनीं पश्यत ↗",heroNote:"मन्त्राः • स्तोत्राणि • आरत्यः • भजनानि",welcomeEyebrow:"MT BHAKTI MUSIC मध्ये स्वागतम्",welcomeTitle:"भक्तेः अङ्कीयः सङ्ग्रहः",welcomeText:"अत्र भक्तिसङ्गीतं शृणुत, आराध्यस्य स्तोत्राणि अन्विष्यत, पवित्रमन्त्रान् पठत।",latestEyebrow:"शृणुत • अनुभवन्तु",latestTitle:"नूतनानि भक्तिगीतानि",latestText:"MT Bhakti Music YouTube वाहिन्याः नवीनानि सार्वजनिकदृश्यानि।",allVideos:"सर्वाणि दृश्यानि पश्यत ↗",loadingVideos:"दृश्यानि आगच्छन्ति…",fallbackText:"दृश्यसूची न आगता? अत्र वाहिन्याः गीतसञ्चयं पश्यत।",deityEyebrow:"आराध्येन अन्वेषणम्",deityTitle:"आराध्यदेवतानुसारम् अन्विष्यत",deityText:"देवतां चिनुत तथा सम्बद्धानि स्तोत्राणि मन्त्रांश्च पश्यत।",libraryEyebrow:"पठत् • जपन्तु • सम्बद्ध्यताम्",libraryTitle:"मन्त्रस्तोत्रसङ्ग्रहः",libraryText:"नाम्ना वर्गेण वा अन्विष्यत। प्रत्येकं पत्रं YouTube अन्वेषणं उद्घाटयति।",searchPlaceholder:"स्तोत्रं मन्त्रं वा अन्विष्यत…",allCategories:"सर्वे वर्गाः",noResults:"किमपि न लब्धम्। अन्यं नाम अन्विष्यत।",playlistTitle:"विशेषः भक्तिगीतसञ्चयः",playlistText:"MT Bhakti Music इत्यस्य चयनितानि भक्तिगीतानि एकत्र शृणुत।",openPlaylist:"YouTube मध्ये पूर्णं गीतसञ्चयं पश्यत ↗",shortsEyebrow:"लघुभक्तिक्षणाः",shortsTitle:"भक्तिशॉर्ट्स अपि पश्यत",shortsText:"लघुभक्तिदृश्यानि नूतनभक्तिक्षणानि च पश्यत।",watchShorts:"Shorts पश्यत ↗",aboutEyebrow:"अस्माकं प्रयोजनम्",aboutTitle:"भक्तेः प्रसारः सर्वेषु हृदयेषु",aboutText:"MT Bhakti Music मन्त्रैः स्तोत्रैः भक्तिसङ्गीतेन च भारतीयाध्यात्मिकपरम्परां सुन्दररूपेण प्रस्तुतयति। अस्माकं अङ्कीयसङ्ग्रहे स्वागतम्।",quoteText:"श्रवणम् • मननम् • कीर्तनम्",rights:"सर्वे अधिकाराः सुरक्षिताः।",backTop:"ऊर्ध्वं गच्छतु ↑",watchVideo:"YouTube मध्ये अन्विष्यत ↗"}};
+const chants=[
+["शिव ताण्डव स्तोत्रम्","Shiva Tandava Stotram","शिव","shiva tandava stotram"],
+["दारिद्र्य दहन शिव स्तोत्रम्","Daaridrya Dahana Shiva Stotram","शिव","daaridrya dahana shiva stotram"],
+["बगलाष्टोत्तरशतनाम स्तोत्रम्","Bagalamukhi Ashtottara Shatanama Stotram","देवी","bagalamukhi ashtottara shatanama stotram"],
+["अपमृत्युहरं महामृत्युंजय स्तोत्रम्","Apamrityuharam Mahamrityunjaya Stotram","मंत्र","apamrityuharam mahamrityunjaya stotram"],
+["श्री विष्णु अष्टोत्तर शतनामावली","Shri Vishnu Ashtottara Shatanamavali","विष्णु","shri vishnu ashtottara shatanamavali"],
+["अर्धनारीश्वर स्तोत्रम्","Ardhanarishwara Stotram","शिव","ardhanarishwara stotram"],
+["पशुपत्यष्टकम्","Pashupatyashtakam","शिव","pashupatyashtakam"],
+["हरिहराष्टोत्तरशतनामस्तोत्रम्","Harihara Ashtottara Shatanama Stotram","शिव","harihara ashtottara shatanama stotram"],
+["पञ्चदेवतास्तोत्रम्","Panchadevata Stotram","मंत्र","panchadevata stotram"],
+["श्री पञ्चदेव रक्षा स्तोत्रम्","Shri Panchadev Raksha Stotram","मंत्र","panchadev raksha stotram"],
+["हालास्य स्तुतिः","Halasya Stutih","शिव","halasya stutih"],
+["आत्मार्पणस्तुतिः","Atmarpana Stutih","शिव","atmarpana stutih"],
+["आर्तिहर स्तोत्रम्","Artihara Stotram","शिव","artihara stotram"],
+["श्री चिदम्बरेश्वर अष्टोत्तर शतनामावली","Shri Chidambareshwara Ashtottara Shatanamavali","शिव","chidambareshwara ashtottara shatanamavali"],
+["श्री साम्बपरब्रह्म स्तोत्रम्","Shri Sambaparabrahma Stotram","शिव","sambaparabrahma stotram"],
+["श्री हरदत्ताचार्य कृत पञ्चरत्नमालिका","Shri Haradattacharya Pancharatnamalika","मंत्र","haradattacharya pancharatnamalika"],
+["शिवापराध क्षमापन स्तोत्रम्","Shivaparadha Kshamapana Stotram","शिव","shivaparadha kshamapana stotram"],
+["हनुमान चालीसा","Hanuman Chalisa","हनुमान","hanuman chalisa"],
+["श्री गणेश स्तोत्रम्","Shri Ganesha Stotram","गणेश","ganesha stotram"],
+["श्री कृष्णाष्टकम्","Shri Krishnashtakam","कृष्ण","krishnashtakam"],
+["श्री दुर्गा स्तोत्रम्","Shri Durga Stotram","देवी","durga stotram"],
+["ॐ नमः शिवाय मंत्र","Om Namah Shivaya Mantra","मंत्र","om namah shivaya mantra"],
+["श्री महामृत्युञ्जय मंत्र","Mahamrityunjaya Mantra","मंत्र","mahamrityunjaya mantra"],
+["गायत्री मंत्र","Gayatri Mantra","मंत्र","gayatri mantra"]
+];
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+const menu=$("menuToggle"),nav=$("nav");
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+function applyLanguage(lang){const dict=translations[lang]||translations.hi;document.documentElement.lang=lang==="sa"?"sa":lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const v=dict[el.dataset.i18n];if(v!==undefined)el.innerHTML=v});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const v=dict[el.dataset.i18nPlaceholder];if(v)el.placeholder=v});$("language").value=lang;renderChants()}
+$("language").addEventListener("change",e=>applyLanguage(e.target.value));
+const search=$("search"),category=$("category"),grid=$("stotraGrid");
+function renderChants(){const lang=$("language").value;const dict=translations[lang]||translations.hi;const q=search.value.trim().toLocaleLowerCase();const cat=category.value;const visible=chants.filter(c=>(cat==="all"||c[2]===cat)&&(c.join(" ").toLocaleLowerCase().includes(q)));grid.replaceChildren();visible.forEach(c=>{const card=document.createElement("article");card.className="stotra-card";const tag=document.createElement("span");tag.className="tag";tag.textContent=c[2];const title=document.createElement("h3");title.textContent=c[0];const sub=document.createElement("p");sub.textContent=c[1];const link=document.createElement("a");link.className="text-link";link.href="https://www.youtube.com/results?search_query="+encodeURIComponent(c[3]+" MT Bhakti Music");link.target="_blank";link.rel="noopener";link.textContent=dict.watchVideo;card.append(tag,title,sub,link);grid.append(card)});$("noResults").hidden=visible.length!==0}
+search.addEventListener("input",renderChants);category.addEventListener("change",()=>{document.querySelectorAll(".deity").forEach(b=>b.classList.toggle("active",b.dataset.deity===category.value));renderChants()});
+document.querySelectorAll(".deity").forEach(btn=>btn.addEventListener("click",()=>{const val=btn.dataset.deity;category.value=val==="सभी"?"all":val;document.querySelectorAll(".deity").forEach(b=>b.classList.toggle("active",b===btn));renderChants();$("library").scrollIntoView({behavior:"smooth"})}));
+renderChants();
+(async function loadChannelVideos(){const grid=$("channelVideos"),status=$("videoStatus"),fallback=$("videoFallback");const channelId="UCiHtqZ8Dr77eaxzMNydguZw";const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+channelId;const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);try{const response=await fetch(endpoint,{signal:AbortSignal.timeout(10000)});if(!response.ok)throw new Error("Feed request failed");const data=await response.json();if(data.status!=="ok"||!Array.isArray(data.items)||!data.items.length)throw new Error("No uploads returned");let added=0;data.items.slice(0,12).forEach(item=>{const match=(item.link||"").match(/[?&]v=([A-Za-z0-9_-]{11})/)||(item.guid||"").match(/yt:video:([A-Za-z0-9_-]{11})/);if(!match)return;const id=match[1],card=document.createElement("a");card.className="channel-video-card";card.href="https://www.youtube.com/watch?v="+id;card.target="_blank";card.rel="noopener";const img=document.createElement("img");img.className="channel-video-thumb";img.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";img.alt=item.title||"MT Bhakti Music video";img.loading="lazy";const body=document.createElement("div");body.className="card-body";const title=document.createElement("strong");title.textContent=item.title||"MT Bhakti Music";const hint=document.createElement("small");hint.textContent=translations[$("language").value].watchVideo;body.append(title,hint);card.append(img,body);grid.append(card);added++});if(!added)throw new Error("No valid video IDs");status.textContent=$("language").value==="en"?"Latest public uploads":$("language").value==="sa"?"नूतनानि दृश्यानि":"चैनल के नवीनतम वीडियो"}catch(error){status.textContent=$("language").value==="en"?"Recent uploads could not be loaded automatically. The channel playlist is shown below.":$("language").value==="sa"?"नूतनदृश्यानि स्वयमेव न आगतानि। अधः गीतसञ्चयः अस्ति।":"नए वीडियो अपने-आप लोड नहीं हो सके। नीचे चैनल की वीडियो Playlist उपलब्ध है।";fallback.hidden=false}})();
