@@ -145,17 +145,17 @@ category.addEventListener("change", filterCards);
 
     grid.replaceChildren();
     data.items.slice(0, 24).forEach(item => {
-      const videoId = (item.guid || item.link || "").match(/[A-Za-z0-9_-]{11}/);
-      if (!videoId) return;
+      const videoMatch = (item.link || "").match(/[?&]v=([A-Za-z0-9_-]{11})/) || (item.guid || "").match(/yt:video:([A-Za-z0-9_-]{11})/);
+      if (!videoMatch) return;
 
       const card = document.createElement("a");
       card.className = "video-card channel-video-card";
-      card.href = "https://www.youtube.com/watch?v=" + videoId[0];
+      card.href = "https://www.youtube.com/watch?v=" + videoMatch[1];
       card.target = "_blank";
       card.rel = "noopener";
       const image = document.createElement("img");
       image.className = "channel-video-thumb";
-      image.src = "https://i.ytimg.com/vi/" + videoId[0] + "/hqdefault.jpg";
+      image.src = "https://i.ytimg.com/vi/" + videoMatch[1] + "/hqdefault.jpg";
       image.alt = item.title || "MT Bhakti Music video";
       image.loading = "lazy";
       const body = document.createElement("div");
