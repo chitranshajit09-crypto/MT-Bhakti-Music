@@ -289,3 +289,14 @@ footer {
   .brand strong { font-size: 14px; }
   .site-header select { max-width: 88px; padding: 7px 4px; }
 }
+
+
+/* Auto-updating YouTube uploads gallery */
+.video-note, .video-status { color: var(--muted); }
+.video-status { margin: -12px 0 20px; }
+.channel-video-card { display: block; transition: transform .2s ease, border-color .2s ease; }
+.channel-video-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.channel-video-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #090d16; }
+.channel-video-card .card-body { display: grid; gap: 8px; }
+.channel-video-card .card-body strong { line-height: 1.4; }
+.channel-video-card .card-body small { color: var(--gold); }
